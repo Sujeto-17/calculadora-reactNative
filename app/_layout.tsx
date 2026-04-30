@@ -1,24 +1,19 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Platform, View } from 'react-native'
+import React from 'react'
+import { Slot } from 'expo-router';
+import { GlobalStyle } from '@/styles/global-styles';
+import * as NavigationBar from 'expo-navigation-bar';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const isAndroid = Platform.OS == 'android';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+if(isAndroid){ NavigationBar.setBackgroundColorAsync('black');}
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+const RootLayout = () => {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <View style={ GlobalStyle.background }>
+      <Slot/>
+    </View>
+  )
 }
+
+export default RootLayout;
